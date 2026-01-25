@@ -36,8 +36,8 @@ pipeline:
                   identifier: BuildAndPushGAR_1
                   spec:
                     connectorRef: gcpconnector
-                    host: europe-west2-docker.pkg.dev/quantum-bonus-464901-u9/boa-registry
-                    projectID: quantum-bonus-464901-u9
+                    host: europe-west2-docker.pkg.dev/boa-demo-proj/boa-registry
+                    projectID: boa-demo-proj
                     imageName: frontend
                     tags:
                       - frontend
