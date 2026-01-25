@@ -39,5 +39,7 @@ pipeline:
                     host: europe-west2-docker.pkg.dev/boa-demo-proj/boa-registry
                     projectID: boa-demo-proj
                     imageName: frontend
+                    dockerfile: src/frontend/Dockerfile
+                    context: src/frontend/
                     tags:
                       - frontend
