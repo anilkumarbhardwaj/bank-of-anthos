@@ -46,7 +46,7 @@ spec:
               value: "5"
             - name: LOG_LEVEL
               value: error
-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.6@sha256:1bf8aea11595ba54ac87b96d6a72af41caf60bebbafbb8cd633f9a8a0c9eace7
+          image: europe-west2-docker.pkg.dev/boa-demo-proj/boa-registry/boa-demo-proj/loadgenerator@sha256:544d2dcc54ea9c70c17e585df0e8309046c1b3947e558bd05858035d2c49ecae
           name: loadgenerator
           resources:
             limits:
