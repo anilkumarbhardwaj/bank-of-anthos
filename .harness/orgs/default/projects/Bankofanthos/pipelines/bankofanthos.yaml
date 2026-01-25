@@ -23,7 +23,7 @@ pipeline:
           infrastructure:
             type: KubernetesDirect
             spec:
-              connectorRef: boa-connector
+              connectorRef: gkeconnector
               namespace: default
               automountServiceAccountToken: true
               nodeSelector: {}
@@ -35,7 +35,7 @@ pipeline:
                   name: BuildAndPushGAR_1
                   identifier: BuildAndPushGAR_1
                   spec:
-                    connectorRef: GAR_Connector
+                    connectorRef: gcpconnector
                     host: europe-west2-docker.pkg.dev/quantum-bonus-464901-u9/boa-registry
                     projectID: quantum-bonus-464901-u9
                     imageName: frontend
