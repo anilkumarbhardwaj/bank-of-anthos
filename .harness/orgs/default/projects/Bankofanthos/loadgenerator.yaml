@@ -1,0 +1,45 @@
+pipeline:
+  name: bank-of-anthos
+  identifier: default_project
+  projectIdentifier: default_project
+  orgIdentifier: default
+  tags: {}
+  properties:
+    ci:
+      codebase:
+        connectorRef: boaconnector
+        build: <+input>
+  stages:
+    - stage:
+        name: Build And Push Microservices
+        identifier: Build_And_Push_Microservices
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          caching:
+            enabled: true
+            override: false
+          infrastructure:
+            type: KubernetesDirect
+            spec:
+              connectorRef: gkeconnector
+              namespace: default
+              automountServiceAccountToken: true
+              nodeSelector: {}
+              os: Linux
+          execution:
+            steps:
+              - step:
+                  type: BuildAndPushGAR
+                  name: BuildAndPushGAR_1
+                  identifier: BuildAndPushGAR_1
+                  spec:
+                    connectorRef: gcpconnector
+                    host: europe-west2-docker.pkg.dev/boa-demo-proj/boa-registry
+                    projectID: boa-demo-proj
+                    imageName: loadgenerator
+                    dockerfile: src/loadgenerator/Dockerfile
+                    context: src/loadgenerator/
+                    tags:
+                      - loadgenerator
