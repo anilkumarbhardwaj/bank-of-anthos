@@ -21,7 +21,7 @@ metadata:
     tier: test
   name: loadgenerator
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: loadgenerator
