@@ -1,13 +1,13 @@
 pipeline:
   name: bank-of-anthos
-  identifier: bankofanthos
-  projectIdentifier: Bankofanthos
+  identifier: default_project
+  projectIdentifier: default_project
   orgIdentifier: default
   tags: {}
   properties:
     ci:
       codebase:
-        connectorRef: boagitconnector
+        connectorRef: boa-connector
         build: <+input>
   stages:
     - stage:
@@ -23,7 +23,7 @@ pipeline:
           infrastructure:
             type: KubernetesDirect
             spec:
-              connectorRef: gkeconnector
+              connectorRef: boa-connector
               namespace: default
               automountServiceAccountToken: true
               nodeSelector: {}
